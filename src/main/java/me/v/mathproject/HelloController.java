@@ -5,11 +5,22 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TabPane;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.HBox;
 import me.v.mathproject.enums.Difficulty;
+import me.v.mathproject.question.Question;
+import me.v.mathproject.question.impl.AdditionQuestion;
+import me.v.mathproject.question.impl.DifferenceQuestion;
+import me.v.mathproject.question.impl.DivisionQuestion;
+import me.v.mathproject.question.impl.MultipicationQuestion;
+import me.v.mathproject.utils.ArrayUtil;
 import me.v.mathproject.utils.NumberUtil;
 
+import java.lang.reflect.Array;
 import java.text.NumberFormat;
+import java.util.ArrayList;
 
 public class HelloController {
     @FXML
@@ -21,14 +32,19 @@ public class HelloController {
     public Label amountCorrect;
     public Label amountWrong;
     public Label finishingScore;
-
     private final User user = new User("Username");
-
+    public HBox imagesContainer;
     private Difficulty difficulty = null;
-    private int[] nums = new int[2];
+    private Question currentQuestion = null;
+//    private int[] nums = new int[2];
 
-    private int getAnswer() {
-        return nums[0] + nums[1];
+
+    private void addImage(String url) {
+        ImageView imageView = new ImageView(new Image(url));
+        imageView.setFitHeight(100);
+        imageView.setFitWidth(100);
+        this.imagesContainer.getChildren().add(imageView);
+//        System.out.println(this.imagesContainer.getChildren());;
     }
 
     @FXML
@@ -37,11 +53,10 @@ public class HelloController {
         try {
             answer = Integer.parseInt(this.answerField.getText().replace("=", "").trim());
         } catch (Exception e) {
-            e.printStackTrace();
             System.err.println("Invalid number format");
             return;
         }
-        if (answer == this.getAnswer()) {
+        if (answer == this.currentQuestion.getAnswer()) {
             this.user.addRight();
             switch (this.difficulty) {
                 case EASY -> this.user.addScore(1);
@@ -64,27 +79,34 @@ public class HelloController {
     @FXML
     private void handleNext() {
         switch (this.difficulty) {
-            case EASY -> {
-                this.nums[0] = NumberUtil.getRandomNumber(0, 10);
-                this.nums[1] = NumberUtil.getRandomNumber(0, 10);
-            }
+            case EASY -> this.currentQuestion = new AdditionQuestion(0, 10, 2);
             case MEDIUM -> {
-                this.nums[0] = NumberUtil.getRandomNumber(0, 100);
-                this.nums[1] = NumberUtil.getRandomNumber(0, 100);
+                final int min = 0, max = 100, amount = 3;
+//                Question[] availableTypes = ;
+                this.currentQuestion = ArrayUtil.getRandomItem(new Question[]{
+                        new AdditionQuestion(min, max, amount),
+                        new DifferenceQuestion(min, max, amount)});
             }
             case HARD -> {
-                this.nums[0] = NumberUtil.getRandomNumber(0, 1000);
-                this.nums[1] = NumberUtil.getRandomNumber(0, 1000);
+                final int min = 0, max = 120, amount = 4;
+                this.currentQuestion = ArrayUtil.getRandomItem(new Question[]{
+                        new AdditionQuestion(min, max, amount),
+                        new DifferenceQuestion(min, max, amount),
+                        new MultipicationQuestion(min, max, amount),
+                        new DivisionQuestion(min, max, amount - 2)
+                });
             }
+            default -> throw new IllegalStateException("Unexpected value: " + this.difficulty);
         }
 
-        this.questionText.setText(this.nums[0] + " + " + this.nums[1] + " = ");
+
+        this.questionText.setText(this.currentQuestion.toString());
 
     }
 
     @FXML
     public void handleNameChange(KeyEvent e) {
-
+        this.user.setName(((TextField) e.getSource()).getText());
     }
 
     private void setLevel(final Difficulty difficulty) {
@@ -97,6 +119,7 @@ public class HelloController {
     }
 
     public void setLevelEasy() {
+//        this.addImage("https://w7.pngwing.com/pngs/1018/566/png-transparent-smiley-emoticon-sadness-random-icons-miscellaneous-face-black-and-white.png");
         this.setLevel(Difficulty.EASY);
     }
 
