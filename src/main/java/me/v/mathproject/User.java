@@ -1,11 +1,14 @@
 package me.v.mathproject;
 
+import java.util.ArrayList;
+
 public class User {
     private final User instance;
     private String name;
     private int score;
     private int wrongAmount;
     private int rightAmount;
+    private ArrayList<String> badges;
 
     public User getInstance() {
         if (instance == null) {

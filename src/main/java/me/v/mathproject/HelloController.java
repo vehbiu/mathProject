@@ -1,10 +1,7 @@
 package me.v.mathproject;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.TabPane;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
@@ -16,15 +13,13 @@ import me.v.mathproject.question.impl.DifferenceQuestion;
 import me.v.mathproject.question.impl.DivisionQuestion;
 import me.v.mathproject.question.impl.MultipicationQuestion;
 import me.v.mathproject.utils.ArrayUtil;
-import me.v.mathproject.utils.NumberUtil;
 
-import java.lang.reflect.Array;
 import java.text.NumberFormat;
-import java.util.ArrayList;
 
 public class HelloController {
     @FXML
     public Label questionText;
+    private boolean canSubmit;
     public Button nextButton;
     public Button submitButton;
     public TextField answerField;
@@ -36,22 +31,41 @@ public class HelloController {
     public HBox imagesContainer;
     private Difficulty difficulty = null;
     private Question currentQuestion = null;
+    private final NumberFormat nf = NumberFormat.getInstance();
 //    private int[] nums = new int[2];
 
+    @FXML
+    private void initialize() {
+        for (Tab tab : this.tabPane.getTabs()) {
+            if (tab.getText().equals("Configuration")) continue;
+            tab.setDisable(true);
+        }
+//        this.tabPane.setDisable(true);
+    }
+
+    private void allowSubmit() {
+        this.submitButton.setDisable(false);
+        this.canSubmit = true;
+    }
+
+    private void disallowSubmit() {
+        this.submitButton.setDisable(true);
+        this.canSubmit = false;
+    }
 
     private void addImage(String url) {
         ImageView imageView = new ImageView(new Image(url));
         imageView.setFitHeight(100);
         imageView.setFitWidth(100);
         this.imagesContainer.getChildren().add(imageView);
-//        System.out.println(this.imagesContainer.getChildren());;
     }
 
     @FXML
     private void handleSubmit() {
-        int answer;
+        double answer;
         try {
-            answer = Integer.parseInt(this.answerField.getText().replace("=", "").trim());
+            answer = Double.parseDouble(this.answerField.getText().replace("=", "").trim());
+//            answer = Integer.parseInt(this.answerField.getText().replace("=", "").trim());
         } catch (Exception e) {
             System.err.println("Invalid number format");
             return;
@@ -65,15 +79,19 @@ public class HelloController {
             }
         } else {
             this.user.removeScore(1);
-            if (this.difficulty == Difficulty.HARD) {
+            System.out.printf("%s=%s\n", this.currentQuestion.getQuestion(), this.currentQuestion.getAnswer());
+            System.out.println("User got wrong");
+            if (this.difficulty.equals(Difficulty.HARD)) {
+                System.out.println("Removed 3 as user got hard wrong");
                 this.user.removeScore(2);
             }
             this.user.addWrong();
         }
-        this.finishingScore.setText("Score: " + NumberFormat.getInstance().format(this.user.getScore()));
-        this.amountCorrect.setText("Correct: " + NumberFormat.getInstance().format(this.user.getRightAmount()));
-        this.amountWrong.setText("Wrong: " + NumberFormat.getInstance().format(this.user.getWrongAmount()));
-        this.questionText.setText("Score: " + NumberFormat.getInstance().format(this.user.getScore()));
+        this.finishingScore.setText("Score: " + nf.format(this.user.getScore()));
+        this.amountCorrect.setText("Correct: " + nf.format(this.user.getRightAmount()));
+        this.amountWrong.setText("Wrong: " + nf.format(this.user.getWrongAmount()));
+        this.questionText.setText("Score: " + nf.format(this.user.getScore()));
+        this.disallowSubmit();
     }
 
     @FXML
@@ -83,25 +101,17 @@ public class HelloController {
             case MEDIUM -> {
                 final int min = 0, max = 100, amount = 3;
 //                Question[] availableTypes = ;
-                this.currentQuestion = ArrayUtil.getRandomItem(new Question[]{
-                        new AdditionQuestion(min, max, amount),
-                        new DifferenceQuestion(min, max, amount)});
+                this.currentQuestion = ArrayUtil.getRandomItem(new Question[]{new AdditionQuestion(min, max, amount), new DifferenceQuestion(min, max, amount)});
             }
             case HARD -> {
                 final int min = 0, max = 120, amount = 4;
-                this.currentQuestion = ArrayUtil.getRandomItem(new Question[]{
-                        new AdditionQuestion(min, max, amount),
-                        new DifferenceQuestion(min, max, amount),
-                        new MultipicationQuestion(min, max, amount),
-                        new DivisionQuestion(min, max, amount - 2)
-                });
+                this.currentQuestion = ArrayUtil.getRandomItem(new Question[]{new AdditionQuestion(min, max, amount), new DifferenceQuestion(min, max, amount), new MultipicationQuestion(min, max, amount), new DivisionQuestion(min, max, amount - 2)});
+                System.out.println(this.currentQuestion.getQuestion());
             }
             default -> throw new IllegalStateException("Unexpected value: " + this.difficulty);
         }
-
-
-        this.questionText.setText(this.currentQuestion.toString());
-
+        this.questionText.setText(this.currentQuestion.getQuestion());
+        this.allowSubmit();
     }
 
     @FXML
@@ -115,7 +125,9 @@ public class HelloController {
         this.nextButton.setDisable(false);
         this.submitButton.setDisable(false);
         this.tabPane.getSelectionModel().select(1);
-
+        for (Tab tab : this.tabPane.getTabs()) {
+            tab.setDisable(false);
+        }
     }
 
     public void setLevelEasy() {

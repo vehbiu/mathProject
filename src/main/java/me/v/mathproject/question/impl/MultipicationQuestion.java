@@ -6,11 +6,11 @@ import me.v.mathproject.utils.NumberUtil;
 public class MultipicationQuestion extends Question {
 
     @Override
-    public int getAnswer() {
+    public double getAnswer() {
         return NumberUtil.product(this.nums);
     }
 
     public MultipicationQuestion(int min, int max, int amount) {
-        super(min, max, amount);
+        super(min, max, amount, "*");
     }
 }

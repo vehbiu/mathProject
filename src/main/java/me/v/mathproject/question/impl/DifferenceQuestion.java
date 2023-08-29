@@ -5,11 +5,11 @@ import me.v.mathproject.utils.NumberUtil;
 
 public class DifferenceQuestion extends Question {
         @Override
-        public int getAnswer() {
+        public double getAnswer() {
             return NumberUtil.difference(this.nums);
         }
 
         public DifferenceQuestion(int min, int max, int amount) {
-            super(min, max, amount);
+            super(min, max, amount, "-");
         }
 }

@@ -21,7 +21,7 @@
                      <children>
                         <Button alignment="CENTER" mnemonicParsing="false" onMouseClicked="#setLevelEasy" text="Easy" />
                         <Button alignment="CENTER" mnemonicParsing="false" onMouseClicked="#setLevelMedium" text="Medium" />
-                        <Button alignment="CENTER" mnemonicParsing="false" onAction="#setLevelHard" onMouseClicked="#setLevelMedium" text="Hard" />
+                        <Button alignment="CENTER" mnemonicParsing="false" onAction="#setLevelHard" text="Hard" />
                         <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" text="RESET GAME" textFill="RED">
                            <font>
                               <Font name="System Bold" size="12.0" />
@@ -38,24 +38,24 @@
          <content>
             <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                <children>
-                  <HBox alignment="CENTER" layoutY="1.0" prefHeight="371.0" prefWidth="600.0" spacing="5.0">
+                  <VBox prefHeight="373.0" prefWidth="600.0">
                      <children>
-                        <Label fx:id="questionText" text="Please pick a level first!">
-                           <HBox.margin>
-                              <Insets />
-                           </HBox.margin>
-                        </Label>
-                        <Button fx:id="submitButton" disable="true" mnemonicParsing="false" onMouseClicked="#handleSubmit" text="Submit">
-                           <HBox.margin>
-                              <Insets />
-                           </HBox.margin>
-                           <graphic>
-                              <TextField fx:id="answerField" prefHeight="7.0" prefWidth="76.0" promptText="Answer" />
-                           </graphic>
-                        </Button>
-                        <Button fx:id="nextButton" disable="true" mnemonicParsing="false" onAction="#handleNext" text="Next" />
+                        <Label fx:id="questionText" alignment="BOTTOM_CENTER" contentDisplay="CENTER" prefHeight="328.0" prefWidth="600.0" text="Please pick a level first!" />
+                        <HBox alignment="TOP_CENTER" prefHeight="372.0" prefWidth="600.0" spacing="5.0">
+                           <children>
+                              <Button fx:id="submitButton" disable="true" mnemonicParsing="false" onMouseClicked="#handleSubmit" text="Submit">
+                                 <HBox.margin>
+                                    <Insets />
+                                 </HBox.margin>
+                                 <graphic>
+                                    <TextField fx:id="answerField" prefHeight="7.0" prefWidth="76.0" promptText="Answer" />
+                                 </graphic>
+                              </Button>
+                              <Button fx:id="nextButton" disable="true" mnemonicParsing="false" onAction="#handleNext" text="Next" />
+                           </children>
+                        </HBox>
                      </children>
-                  </HBox>
+                  </VBox>
                </children>
             </AnchorPane>
          </content>
