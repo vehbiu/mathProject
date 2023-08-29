@@ -36,10 +36,14 @@ public class HelloController {
 
     @FXML
     private void initialize() {
-        for (Tab tab : this.tabPane.getTabs()) {
-            if (tab.getText().equals("Configuration")) continue;
+        this.tabPane.getTabs().forEach(tab -> {
+            if (tab.getText().equals("Configuration")) return;
             tab.setDisable(true);
-        }
+        });
+//        for (Tab tab: this.tabPane.getTabs()) {
+//            if (tab.getText().equals("Configuration")) continue;
+//            tab.setDisable(true);
+//        }
 //        this.tabPane.setDisable(true);
     }
 
