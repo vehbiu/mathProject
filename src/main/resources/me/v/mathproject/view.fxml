@@ -17,19 +17,27 @@
          <content>
             <AnchorPane prefHeight="200.0" prefWidth="200.0">
                <children>
-                  <HBox alignment="CENTER" layoutY="-1.0" prefHeight="373.0" prefWidth="600.0" spacing="5.0">
+                  <VBox alignment="CENTER" prefHeight="373.0" prefWidth="603.0">
                      <children>
-                        <Button alignment="CENTER" mnemonicParsing="false" onMouseClicked="#setLevelEasy" text="Easy" />
-                        <Button alignment="CENTER" mnemonicParsing="false" onMouseClicked="#setLevelMedium" text="Medium" />
-                        <Button alignment="CENTER" mnemonicParsing="false" onAction="#setLevelHard" text="Hard" />
-                        <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" text="RESET GAME" textFill="RED">
-                           <font>
-                              <Font name="System Bold" size="12.0" />
-                           </font>
-                        </Button>
-                        <TextField onKeyReleased="#handleNameChange" promptText="Your Name" />
+                        <HBox alignment="BOTTOM_CENTER" prefHeight="100.0" prefWidth="603.0">
+                           <children>
+                              <TextField alignment="BASELINE_CENTER" onKeyReleased="#handleNameChange" prefHeight="25.0" prefWidth="179.0" promptText="Your Name" />
+                           </children>
+                        </HBox>
+                        <HBox alignment="TOP_CENTER" prefHeight="100.0" prefWidth="603.0">
+                           <children>
+                              <Button alignment="CENTER" mnemonicParsing="false" onMouseClicked="#setLevelEasy" text="Easy" />
+                              <Button alignment="CENTER" mnemonicParsing="false" onMouseClicked="#setLevelMedium" text="Medium" />
+                              <Button alignment="CENTER" mnemonicParsing="false" onAction="#setLevelHard" text="Hard" />
+                              <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" text="RESET GAME" textFill="RED">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Button>
+                           </children>
+                        </HBox>
                      </children>
-                  </HBox>
+                  </VBox>
                </children>
             </AnchorPane>
          </content>

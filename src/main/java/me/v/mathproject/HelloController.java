@@ -13,6 +13,7 @@ import me.v.mathproject.question.impl.DifferenceQuestion;
 import me.v.mathproject.question.impl.DivisionQuestion;
 import me.v.mathproject.question.impl.MultipicationQuestion;
 import me.v.mathproject.utils.ArrayUtil;
+import me.v.mathproject.utils.NumberUtil;
 
 import java.text.NumberFormat;
 
@@ -104,12 +105,21 @@ public class HelloController {
             case EASY -> this.currentQuestion = new AdditionQuestion(0, 10, 2);
             case MEDIUM -> {
                 final int min = 0, max = 100, amount = 3;
-//                Question[] availableTypes = ;
-                this.currentQuestion = ArrayUtil.getRandomItem(new Question[]{new AdditionQuestion(min, max, amount), new DifferenceQuestion(min, max, amount)});
+                switch (NumberUtil.getRandomNumber(0, 1)) {
+                    case 0 -> this.currentQuestion = new AdditionQuestion(min, max, amount);
+                    case 1 -> this.currentQuestion = new DifferenceQuestion(min, max, amount);
+                }
             }
             case HARD -> {
                 final int min = 0, max = 120, amount = 4;
-                this.currentQuestion = ArrayUtil.getRandomItem(new Question[]{new AdditionQuestion(min, max, amount), new DifferenceQuestion(min, max, amount), new MultipicationQuestion(min, max, amount), new DivisionQuestion(min, max, amount - 2)});
+                switch (NumberUtil.getRandomNumber(0, 3)) {
+                    case 0 -> this.currentQuestion = new AdditionQuestion(min, max, amount);
+                    case 1 -> this.currentQuestion = new DifferenceQuestion(min, max, amount);
+                    case 2 -> this.currentQuestion = new MultipicationQuestion(min, max, amount);
+                    case 3 -> this.currentQuestion = new DivisionQuestion(min, max, amount - 2);
+                }
+//                this.currentQuestion = ArrayUtil.getRandomItem(new Question[]{
+//                        new AdditionQuestion(min, max, amount), new DifferenceQuestion(min, max, amount), new MultipicationQuestion(min, max, amount), new DivisionQuestion(min, max, amount - 2)});
                 System.out.println(this.currentQuestion.getQuestion());
             }
             default -> throw new IllegalStateException("Unexpected value: " + this.difficulty);
@@ -135,6 +145,7 @@ public class HelloController {
     }
 
     public void setLevelEasy() {
+
 //        this.addImage("https://w7.pngwing.com/pngs/1018/566/png-transparent-smiley-emoticon-sadness-random-icons-miscellaneous-face-black-and-white.png");
         this.setLevel(Difficulty.EASY);
     }

@@ -1,21 +1,20 @@
 package me.v.mathproject;
 
-import java.util.ArrayList;
+import java.util.concurrent.Callable;
+
+record Badge(String name, String description, String image) {
+}
 
 public class User {
-    private final User instance;
+    private final Badge[] badges = new Badge[]{
+            new Badge("First question", "You have completed your first question", "https://www.drupal.org/files/project-images/edit%2827117%29.png"),
+    };
+
+//    private final Badge badge = new Badge("a", "b", 13, 15, "https://google.com");
     private String name;
     private int score;
     private int wrongAmount;
     private int rightAmount;
-    private ArrayList<String> badges;
-
-    public User getInstance() {
-        if (instance == null) {
-            throw new NullPointerException("User instance is null");
-        }
-        return instance;
-    }
 
     public String getName() {
         return name;
@@ -30,7 +29,6 @@ public class User {
         this.score = 0;
         this.wrongAmount = 0;
         this.rightAmount = 0;
-        this.instance = this;
     }
 
     public int getScore() {
