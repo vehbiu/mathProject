@@ -125,7 +125,16 @@ public class HelloController {
             default -> throw new IllegalStateException("Unexpected value: " + this.difficulty);
         }
         this.questionText.setText(this.currentQuestion.getQuestion());
+        this.renderBadges();
         this.allowSubmit();
+    }
+
+    private void renderBadges() {
+        this.imagesContainer.getChildren().clear();
+        for (Badge badge : this.user.getBadges()) {
+            if (badge == null) continue;
+            this.addImage(badge.image());
+        }
     }
 
     @FXML
