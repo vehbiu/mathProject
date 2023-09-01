@@ -5,6 +5,7 @@ import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import me.v.mathproject.enums.Difficulty;
 import me.v.mathproject.question.Question;
@@ -20,6 +21,7 @@ import java.text.NumberFormat;
 public class HelloController {
     @FXML
     public Label questionText;
+    public GridPane imagesGrid;
     private boolean canSubmit;
     public Button nextButton;
     public Button submitButton;
@@ -59,10 +61,10 @@ public class HelloController {
     }
 
     private void addImage(String url) {
-        ImageView imageView = new ImageView(new Image(url));
-        imageView.setFitHeight(100);
-        imageView.setFitWidth(100);
-        this.imagesContainer.getChildren().add(imageView);
+//        ImageView imageView = new ImageView(new Image(url));
+//        imageView.setFitHeight(100);
+//        imageView.setFitWidth(100);
+//        this.imagesContainer.getChildren().add(imageView);
     }
 
     @FXML
@@ -97,6 +99,7 @@ public class HelloController {
         this.amountWrong.setText("Wrong: " + nf.format(this.user.getWrongAmount()));
         this.questionText.setText("Score: " + nf.format(this.user.getScore()));
         this.disallowSubmit();
+        this.updateStatTab();
     }
 
     @FXML
@@ -130,16 +133,36 @@ public class HelloController {
     }
 
     private void renderBadges() {
-        this.imagesContainer.getChildren().clear();
-        for (Badge badge : this.user.getBadges()) {
+        this.imagesGrid.getChildren().clear();
+
+        Badge[] badges = this.user.getBadges();
+        int row = 0, col = 0;
+        for (Badge badge : badges) {
             if (badge == null) continue;
-            this.addImage(badge.image());
+            ImageView view = new ImageView(new Image(badge.image()));
+            view.setFitHeight(100);
+            view.setFitWidth(100);
+            this.imagesGrid.add(view, col, row);
+            col++;
+            if (col == 3) {
+                col = 0;
+                row++;
+            }
         }
     }
+
 
     @FXML
     public void handleNameChange(KeyEvent e) {
         this.user.setName(((TextField) e.getSource()).getText());
+    }
+
+    private void updateStatTab() {
+        for (Tab tab: this.tabPane.getTabs()) {
+            System.out.println(tab.getText());
+            if (!tab.getText().startsWith("Mode")) continue;
+            tab.setText(String.format("Mode: %s - Score: %s", this.difficulty.getName(), this.user.getScore()));
+        }
     }
 
     private void setLevel(final Difficulty difficulty) {
@@ -148,7 +171,9 @@ public class HelloController {
         this.nextButton.setDisable(false);
         this.submitButton.setDisable(false);
         this.tabPane.getSelectionModel().select(1);
-        for (Tab tab : this.tabPane.getTabs()) {
+        this.updateStatTab();
+        for (Tab tab: this.tabPane.getTabs()) {
+            if (tab.getText().startsWith("Mode")) continue;
             tab.setDisable(false);
         }
     }
